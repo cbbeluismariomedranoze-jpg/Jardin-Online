@@ -45,7 +45,7 @@ La versión del repositorio contiene una interfaz de Vendedor. El usuario con ro
 
 ## 6. Uso del panel de Administración
 
-Durante las pruebas de la versión local del desarrollador se reportó el uso del panel de Administración para crear categorías y productos, verlos en el catálogo y consultar pedidos. **Antes de usar este manual como guía de aceptación, comprueba que esa versión local esté sincronizada con la rama `main` de GitHub**: la versión de código revisada en el repositorio no contiene todavía todas las rutas y páginas de administración descritas en las pruebas locales.
+Durante las pruebas de la versión local del desarrollador se reportó el uso del panel de Administración para crear categorías y productos, verlos en el catálogo y consultar pedidos. El panel de Administración se sincronizó con la rama `main` de GitHub mediante el commit `bb3a7ae`. Antes de considerar aceptado el producto, deben repetirse las pruebas correspondientes y conservarse evidencias reales de su funcionamiento.
 
 ## 7. Solución de problemas
 

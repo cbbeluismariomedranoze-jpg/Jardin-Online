@@ -45,7 +45,7 @@ Las siguientes pruebas fueron reportadas previamente por el desarrollador durant
 | QA-16 | Stock insuficiente | El pedido se rechaza y no se confirma una compra parcial. | Pendiente |
 | QA-17 | Pedido válido | Se guardan cabecera y detalles, y el stock se descuenta correctamente. | Pendiente de repetir con captura |
 | QA-18 | Vendedor consulta y actualiza pedidos | El acceso solo se permite al rol Vendedor y las transiciones válidas funcionan. | Pendiente |
-| QA-19 | Acceso a funciones administrativas | La versión final publicada contiene el panel y las rutas que fueron probadas localmente. | Bloqueado hasta sincronizar código |
+| QA-19 | Acceso a funciones administrativas | La versión final publicada contiene el panel y las rutas que fueron probadas localmente. | Pendiente de repetir las pruebas de aceptación y adjuntar evidencias reales tras la sincronización con main (commit bb3a7ae) |
 | QA-20 | Cancelar pedido y restaurar stock | El estado y las existencias quedan consistentes. | Pendiente; no declarar aprobado |
 | QA-21 | Prueba en otro equipo | Un compañero instala y ejecuta el producto siguiendo la guía. | Pendiente |
 | QA-22 | Pruebas automatizadas | Hay una suite real y el comando de prueba termina correctamente. | Pendiente; el script actual es marcador |

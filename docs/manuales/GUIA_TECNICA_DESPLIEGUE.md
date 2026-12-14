@@ -97,7 +97,7 @@ En Windows PowerShell puede usarse `npm.cmd install` y `npm.cmd start` si la pol
 - Antes de un despliegue público, configurar HTTPS y almacenamiento de sesiones apropiado para producción.
 - Configurar `SESSION_SECRET` con un valor aleatorio y privado.
 - Revisar el manejo de cancelaciones de pedidos y restauración de stock antes de habilitar ese flujo.
-- No desplegar la versión final hasta sincronizar y comprobar el panel de Administración que se utilizó en la versión local.
+- Antes de desplegar la versión final, completar las pruebas de aceptación del panel de Administración, verificar su funcionamiento y guardar evidencias reales. El código del panel se sincronizó con la rama `main` mediante el commit `bb3a7ae`.
 
 ## 8. Compilación / artefacto
 

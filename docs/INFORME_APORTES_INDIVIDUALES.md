@@ -46,11 +46,10 @@ Los siguientes enlaces muestran commits existentes del repositorio relacionados 
 
 Durante la demostración local, el desarrollador reportó que el servidor conectó con MySQL, se registró un usuario, se agregó una categoría y un producto de prueba, el producto apareció en el catálogo, se completó una compra y se observó la disminución del stock. También se revisó el pedido desde el panel de administración.
 
-Estas pruebas deben respaldarse con capturas reales y la versión local debe sincronizarse con la rama `main` para que la evidencia corresponda al código entregado.
-
+Estas pruebas deben respaldarse con capturas reales. El panel de Administración se sincronizó con la rama `main` mediante el commit `bb3a7ae`. Todavía deben repetirse las pruebas de aceptación y conservarse las evidencias para respaldar la entrega.
 ## 6. Trabajo pendiente para el cierre
 
-- Sincronizar el panel de Administración probado localmente con el repositorio.
+- Repetir las pruebas de aceptación del panel de Administración y documentar los resultados con evidencias reales.
 - Ejecutar las pruebas de aceptación desde un clon limpio.
 - Guardar capturas reales en la documentación.
 - Registrar y resolver los Issues pendientes.

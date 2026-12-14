@@ -2,7 +2,7 @@
 
 Sistema web para consultar y vender plantas ornamentales, administrar el catálogo, registrar pedidos y mantener la información persistida en MySQL.
 
-> **Entrega ABC Final Product Release:** el repositorio ya tiene una Release Candidate `v1.0.0-rc.1`. Antes de publicar `v1.0.0`, hay que sincronizar la versión local del panel de Administración con `main`, ejecutar las pruebas finales y guardar las evidencias reales.
+**Entrega ABC Final Product Release:** el panel de Administración se sincronizó con la rama `main` mediante el commit `bb3a7ae`. Antes de publicar `v1.0.0`, todavía deben completarse las pruebas finales y guardarse las evidencias reales.
 
 ## 1. Propuesta de valor
 
@@ -75,11 +75,11 @@ No publicar el archivo `.env` ni contraseñas reales.
 
 La carpeta `tests/` contiene una lista de verificación manual. El script `npm test` de `package.json` todavía es un marcador y no ejecuta una suite automatizada real.
 
-El desarrollador reportó pruebas locales satisfactorias de registro, catálogo, compra, consulta de pedidos y actualización de stock, así como la creación de una categoría y un producto desde el panel de Administración. Es necesario conservar capturas reales y comprobar que el código correspondiente esté sincronizado con `main`.
+El desarrollador reportó pruebas locales satisfactorias de registro, catálogo, compra, consulta de pedidos y actualización de stock, así como la creación de una categoría y un producto desde el panel de Administración. El panel se sincronizó con `main` mediante el commit `bb3a7ae`. Todavía deben conservarse capturas reales y repetirse las pruebas de aceptación.
 
 Limitaciones pendientes de revisar antes de la versión estable:
 
-- Sincronizar el panel y las rutas de Administración de la versión local con el repositorio.
+- Completar y documentar las pruebas de aceptación del panel de Administración.
 - Ejecutar pruebas de aceptación en un clon limpio y guardar las capturas.
 - Verificar cancelación de pedidos y posible restitución de stock.
 - Preparar HTTPS y configuración de sesiones adecuada antes de un despliegue público.
@@ -88,7 +88,7 @@ Limitaciones pendientes de revisar antes de la versión estable:
 ## 9. Releases
 
 - [Release Candidate `v1.0.0-rc.1`](https://github.com/cbbeluismariomedranoze-jpg/Jardin-Online/releases/tag/v1.0.0-rc.1)
-- La versión final `v1.0.0` se publicará cuando se hayan completado las pruebas, las evidencias y la sincronización del código.
+- La versión final `v1.0.0` se publicará cuando se hayan completado las pruebas, las evidencias y la revisión final del código.
 
 ## 10. Seguridad
 
