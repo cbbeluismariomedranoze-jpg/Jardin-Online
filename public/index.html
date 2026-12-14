@@ -1,310 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jardín Online</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f2f8f0;
-      color: #23432c;
-    }
-
-    header {
-      background: #205b37;
-      color: white;
-      padding: 22px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    header h2 { margin: 0; }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-    }
-
-    .hero {
-      text-align: center;
-      background: #d8ebd5;
-      padding: 65px 20px;
-    }
-
-    .hero h1 {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-
-    .contenedor {
-      padding: 35px 8%;
-      max-width: 1250px;
-      margin: auto;
-    }
-
-    .productos {
-      display: grid;
-      grid-template-columns:
-        repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-    }
-
-    .tarjeta {
-      background: white;
-      border-radius: 15px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 4px 15px #00000012;
-    }
-
-    .planta {
-      font-size: 75px;
-      background: #e7f3e4;
-      padding: 22px;
-      border-radius: 12px;
-    }
-
-    .precio {
-      color: #178044;
-      font-size: 23px;
-      font-weight: bold;
-    }
-
-    button {
-      background: #27834c;
-      color: white;
-      border: none;
-      padding: 13px 20px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    button:hover { background: #185e35; }
-
-    footer {
-      text-align: center;
-      padding: 24px;
-      background: #205b37;
-      color: white;
-      margin-top: 40px;
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f5638">
+<title>Jardín Online | Plantas para tu hogar</title>
+<style>
+:root{--green:#205b3a;--dark:#173e2a;--leaf:#4f815b;--mint:#eaf3e7;--cream:#f8f8f2;--ink:#26372b;--muted:#748075;--line:#e4e9e1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}a{color:inherit}.top-strip{background:var(--dark);color:#e6f0e5;padding:9px 5%;font-size:12px;text-align:center;letter-spacing:.3px}.header{position:sticky;top:0;z-index:10;background:#fffef9ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:17px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;gap:10px;align-items:center;text-decoration:none}.brand-icon{display:grid;place-items:center;background:var(--mint);width:43px;height:43px;border-radius:15px;font-size:24px}.brand b{display:block;font-size:18px;letter-spacing:-.4px;color:var(--dark)}.brand small{color:var(--muted);font-size:11px}.nav{display:flex;align-items:center;gap:23px}.nav a{text-decoration:none;font-size:13px;font-weight:650;color:#4e5c50}.nav a:hover{color:var(--leaf)}.nav .pill{padding:11px 16px;background:var(--green);color:white;border-radius:10px}.hero{padding:64px 6% 72px;background:linear-gradient(105deg,#edf3e7 0%,#edf3e7f2 48%,#edf3e7a6 100%),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1800&q=85') center/cover}.hero-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:45px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#4f805a;font-weight:800}.hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.06;letter-spacing:-2.4px;color:var(--dark);margin:17px 0}.hero h1 em{font-style:normal;color:#57865b}.hero p{font-size:16px;line-height:1.8;color:#59675b;max-width:510px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;padding:13px 19px;border-radius:11px;background:var(--green);color:white;border:0;font-weight:700;font-size:13px;cursor:pointer}.btn:hover{background:var(--dark)}.btn.light{background:white;color:var(--green);border:1px solid #d9e4d7}.hero-note{margin-top:22px;font-size:12px;color:#657566}.hero-photo{min-height:380px;border-radius:28px;background:linear-gradient(180deg,#173e2a00,#173e2a22),url('https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=1000&q=85') center/cover;box-shadow:0 22px 55px #1c472324;position:relative}.photo-tag{position:absolute;left:20px;bottom:20px;background:#fffef2ed;padding:14px 17px;border-radius:14px;box-shadow:0 8px 25px #0001}.photo-tag b{display:block;color:var(--dark);font-size:14px}.photo-tag span{font-size:11px;color:var(--muted)}.benefits{max-width:1240px;margin:-24px auto 0;position:relative;padding:0 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.benefit{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;display:flex;align-items:center;gap:13px;box-shadow:0 9px 26px #203a2010}.benefit-icon{background:var(--mint);width:43px;height:43px;display:grid;place-items:center;border-radius:13px;font-size:20px}.benefit b{display:block;font-size:13px}.benefit small{color:var(--muted);font-size:11px}.container{max-width:1240px;margin:auto;padding:68px 6%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:26px}.section-head h2{margin:8px 0 7px;font-size:clamp(26px,3vw,36px);letter-spacing:-1px;color:var(--dark)}.section-head p{margin:0;color:var(--muted);font-size:14px}.catalog-tools{display:flex;gap:10px;flex-wrap:wrap}.search{padding:12px 14px;border:1px solid #dce5d8;background:white;border-radius:10px;min-width:220px}.cart-box{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:24px}.cart-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.cart-top h3{margin:0;font-size:15px}.cart-count{background:var(--mint);color:var(--green);border-radius:30px;padding:6px 10px;font-size:12px;font-weight:750}.cart-items{display:grid;gap:9px;margin-top:12px}.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #edf0ea;font-size:13px}.cart-row button{padding:6px 9px;background:#f7e9e5;color:#a04438}.cart-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:14px}.cart-total{font-weight:800;color:var(--dark);font-size:19px}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:transform .2s,box-shadow .2s}.product:hover{transform:translateY(-4px);box-shadow:0 15px 32px #163d2014}.product-art{height:170px;background:linear-gradient(145deg,#eaf3e7,#dcebd7);display:grid;place-items:center;font-size:75px;position:relative}.product-art:after{content:"";position:absolute;width:112px;height:112px;border:1px solid #ffffff8a;border-radius:50%}.product-body{padding:18px}.product-category{color:#648269;font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:1.2px}.product h3{margin:7px 0;font-size:17px;color:var(--dark)}.product-desc{font-size:12px;line-height:1.6;color:var(--muted);min-height:39px}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px}.price{font-size:18px;color:var(--green);font-weight:850}.stock{font-size:10px;color:var(--muted);margin-top:7px}.product .btn{width:100%;margin-top:14px;padding:11px;font-size:12px}.product .btn:disabled{background:#b8c5b8;cursor:not-allowed}.why{background:#edf3e8}.why-inner{max-width:1240px;margin:auto;padding:58px 6%;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.why h2{font-size:clamp(27px,3vw,38px);letter-spacing:-1px;color:var(--dark);margin:10px 0}.why p{line-height:1.8;color:#5e6b60;font-size:14px}.why-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}.why-point{background:#ffffffd9;border:1px solid #dce8d7;border-radius:14px;padding:17px;font-size:13px;font-weight:700}.why-point span{display:block;font-size:23px;margin-bottom:9px}.footer{background:var(--dark);color:#e8f0e8;padding:32px 6%;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px}.footer p{margin:6px 0;color:#b8cbb9}.notice{font-size:13px;color:var(--muted)}@media(max-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-inner{gap:25px}.hero-photo{min-height:330px}}@media(max-width:720px){.header{padding:13px 5%;align-items:flex-start}.nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}.nav a{font-size:12px}.nav a:not(.pill){display:none}.hero{padding:45px 5% 55px}.hero-inner{grid-template-columns:1fr}.hero-photo{min-height:270px;grid-row:1}.hero h1{letter-spacing:-1.4px}.benefits{padding:0 5%;grid-template-columns:1fr;margin-top:-16px}.benefit{padding:13px}.container{padding:50px 5%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-art{height:130px;font-size:58px}.product-body{padding:13px}.product h3{font-size:15px}.product-desc{min-height:55px}.why-inner{padding:45px 5%;grid-template-columns:1fr}.footer{padding:27px 5%}}@media(max-width:420px){.products{grid-template-columns:1fr}.product-art{height:165px}.catalog-tools,.search{width:100%}}
+</style>
 </head>
 <body>
-
-<header>
-  <h2>🌿 Jardín Online</h2>
-  <nav>
-    <a href="/">Inicio</a>
-    <a href="#catalogo">Catálogo</a>
-  </nav>
+<div class="top-strip">🌱 Un pequeño toque de naturaleza transforma cualquier espacio</div>
+<header class="header">
+  <a class="brand" href="/"><span class="brand-icon">🌿</span><span><b>Jardín Online</b><small>La naturaleza, más cerca de ti</small></span></a>
+  <nav class="nav"><a href="/">Inicio</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="/login.html" class="pill">Iniciar sesión ↗</a></nav>
 </header>
-
-<section class="hero">
-  <h1>Bienvenido a Jardín Online 🌸</h1>
-  <p>Las mejores plantas para darle vida a tu hogar.</p>
-  <a href="#catalogo">Explorar catálogo</a>
-</section>
-
-<main class="contenedor" id="catalogo">
-  <h2>🌱 Nuestro catálogo de plantas</h2>
-  
-<p>🛒 Productos en carrito:
-  <strong id="contador-carrito">0</strong>
-</p>
-
-<div id="detalle-carrito"></div>
-
-<button id="confirmar-compra">
-    🛒 Confirmar compra
-</button>
-
-  <div class="productos" id="productos">
-    Cargando productos...
-  </div>
+<section class="hero"><div class="hero-inner"><div><div class="eyebrow">Tu espacio verde empieza aquí</div><h1>Llena tu hogar de <em>vida natural.</em></h1><p>Descubre plantas que hacen tus espacios más acogedores. Encuentra tu próxima favorita y disfruta la belleza de la naturaleza todos los días.</p><div class="hero-actions"><a class="btn" href="#catalogo">Explorar plantas <span>→</span></a><a class="btn light" href="/registro.html">Crear una cuenta</a></div><div class="hero-note">✦ Plantas para interiores, jardines y pequeños rincones verdes</div></div><div class="hero-photo"><div class="photo-tag"><b>Tu rincón favorito</b><span>Un poco más verde cada día</span></div></div></div></section>
+<section class="benefits"><div class="benefit"><div class="benefit-icon">🪴</div><div><b>Variedad natural</b><small>Opciones para cada espacio</small></div></div><div class="benefit"><div class="benefit-icon">🌿</div><div><b>Compra sencilla</b><small>Explora y arma tu carrito</small></div></div><div class="benefit"><div class="benefit-icon">💚</div><div><b>Un hogar más vivo</b><small>Elige tu próxima planta</small></div></div></section>
+<main id="catalogo" class="container">
+ <div class="section-head"><div><div class="eyebrow">Selección verde</div><h2>Encuentra tu próxima planta</h2><p>Explora nuestro catálogo y elige la que va contigo.</p></div><div class="catalog-tools"><input id="buscar" class="search" placeholder="Buscar una planta..." aria-label="Buscar una planta"></div></div>
+ <section class="cart-box"><div class="cart-top"><h3>🛒 Tu carrito de compras</h3><span class="cart-count"><span id="contador-carrito">0</span> producto(s)</span></div><div id="detalle-carrito" class="cart-items"><p class="notice">Todavía no agregaste plantas al carrito.</p></div><div class="cart-bottom"><span id="total-carrito" class="cart-total">Total: Bs 0.00</span><button id="confirmar-compra" class="btn">Confirmar compra →</button></div><p id="mensaje-compra" class="notice"></p></section>
+ <div class="products" id="productos"><p class="notice">Preparando nuestro catálogo...</p></div>
 </main>
-
-<footer>
-  Jardín Online © 2026
-</footer>
-
+<section id="nosotros" class="why"><div class="why-inner"><div><div class="eyebrow">Nuestro propósito</div><h2>Más naturaleza en tu día a día.</h2><p>En Jardín Online queremos ayudarte a descubrir plantas que aporten frescura, color y armonía a tu hogar. Explora las opciones disponibles y encuentra una nueva compañera verde.</p><a href="#catalogo" class="btn">Ver catálogo</a></div><div class="why-points"><div class="why-point"><span>🌱</span>Plantas para todos los espacios</div><div class="why-point"><span>🏡</span>Ideas para tu hogar</div><div class="why-point"><span>🛍️</span>Carrito fácil de usar</div><div class="why-point"><span>🌿</span>Un estilo más natural</div></div></div></section>
+<footer class="footer"><div><b>🌿 Jardín Online</b><p>La naturaleza, más cerca de ti.</p></div><div>© 2026 Jardín Online · Todos los derechos reservados</div></footer>
 <script>
-    
-const carrito = [];
-
-function mostrarCarrito() {
-    const detalle = document.getElementById('detalle-carrito');
-    detalle.replaceChildren();
-
-    let total = 0;
-
-    carrito.forEach((producto, indice) => {
-        total += producto.precio;
-
-        const fila = document.createElement('p');
-        fila.textContent =
-            `${producto.nombre} - Bs ${producto.precio.toFixed(2)} `;
-
-        const quitar = document.createElement('button');
-        quitar.textContent = 'Quitar';
-
-        quitar.addEventListener('click', () => {
-            carrito.splice(indice, 1);
-            mostrarCarrito();
-        });
-
-        fila.appendChild(quitar);
-        detalle.appendChild(fila);
-    });
-
-    const totalElemento = document.createElement('h3');
-    totalElemento.textContent = `Total: Bs ${total.toFixed(2)}`;
-    detalle.appendChild(totalElemento);
-
-    document.getElementById('contador-carrito')
-        .textContent = carrito.length;
-}
-
-  async function cargarProductos() {
-    const contenedor = document.getElementById('productos');
-
-    try {
-      const respuesta = await fetch('/api/productos');
-
-      if (!respuesta.ok) {
-        throw new Error('Error al consultar productos');
-      }
-
-      const productos = await respuesta.json();
-      contenedor.replaceChildren();
-
-      for (const producto of productos) {
-        const tarjeta = document.createElement('div');
-        tarjeta.className = 'tarjeta';
-
-        const imagen = document.createElement('div');
-        imagen.className = 'planta';
-
-        const iconos = {
-          Rosa: '🌹',
-          Cactus: '🌵',
-          Helecho: '🌿',
-          Lavanda: '💐'
-        };
-
-        imagen.textContent = iconos[producto.nombre] || '🪴';
-
-        const titulo = document.createElement('h3');
-        titulo.textContent = producto.nombre;
-
-        const descripcion = document.createElement('p');
-        descripcion.textContent = producto.descripcion;
-
-        const categoria = document.createElement('p');
-        categoria.textContent = producto.categoria;
-
-        const precio = document.createElement('p');
-        precio.className = 'precio';
-        precio.textContent =
-          'Bs ' + Number(producto.precio).toFixed(2);
-
-        const stock = document.createElement('p');
-        stock.textContent = 'Disponibles: ' + producto.stock;
-
-        
-const boton = document.createElement('button');
-
-boton.textContent = 'Agregar al carrito';
-
-boton.disabled = Number(producto.stock) <= 0;
-
-boton.addEventListener('click', () => {
-    carrito.push({
-        id_producto: producto.id_producto,
-        nombre: producto.nombre,
-        precio: Number(producto.precio)
-    });
-
-    mostrarCarrito();
-});
-
-tarjeta.append(
-    imagen, titulo, descripcion,
-    categoria, precio, stock, boton
-);
-
-
-        contenedor.appendChild(tarjeta);
-      }
-    } catch (error) {
-      contenedor.textContent =
-        'No se pudieron cargar los productos.';
-    }
-  }
-
-document.getElementById('confirmar-compra')
-.addEventListener('click', async () => {
-
-    if (carrito.length === 0) {
-        alert('Primero agrega plantas al carrito');
-        return;
-    }
-
-    const boton = document.getElementById('confirmar-compra');
-    boton.disabled = true;
-
-    try {
-        const items = carrito.map(producto => ({
-            id_producto: producto.id_producto,
-            cantidad: 1
-        }));
-
-        const respuesta = await fetch('/api/pedidos', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ items })
-        });
-
-        const resultado = await respuesta.json();
-
-        if (!respuesta.ok) {
-            alert(resultado.mensaje);
-            return;
-        }
-
-        alert(
-            '✅ Compra registrada correctamente\n' +
-            'Pedido: #' + resultado.id_pedido + '\n' +
-            'Total: Bs ' + Number(resultado.total).toFixed(2)
-        );
-
-        carrito.length = 0;
-        mostrarCarrito();
-
-        await cargarProductos();
-
-    } catch (error) {
-        console.error(error);
-        alert('Error al registrar la compra');
-    } finally {
-        boton.disabled = false;
-    }
-});
-
-  cargarProductos();
+const carrito=[];let todosProductos=[];
+const $=id=>document.getElementById(id);
+const fmt=n=>'Bs '+Number(n||0).toFixed(2);
+function mostrarCarrito(){const detalle=$('detalle-carrito');detalle.replaceChildren();let total=0;if(!carrito.length){const p=document.createElement('p');p.className='notice';p.textContent='Todavía no agregaste plantas al carrito.';detalle.append(p)}carrito.forEach((p,i)=>{total+=p.precio*p.cantidad;const fila=document.createElement('div');fila.className='cart-row';const info=document.createElement('span');info.textContent=`${p.nombre} × ${p.cantidad} — ${fmt(p.precio*p.cantidad)}`;const quitar=document.createElement('button');quitar.textContent='Quitar';quitar.addEventListener('click',()=>{carrito.splice(i,1);mostrarCarrito()});fila.append(info,quitar);detalle.append(fila)});$('contador-carrito').textContent=carrito.reduce((n,p)=>n+p.cantidad,0);$('total-carrito').textContent='Total: '+fmt(total)}
+function renderProductos(){const cont=$('productos');cont.replaceChildren();const q=$('buscar').value.trim().toLowerCase();const lista=todosProductos.filter(p=>[p.nombre,p.descripcion,p.categoria].some(x=>String(x||'').toLowerCase().includes(q)));if(!lista.length){const p=document.createElement('p');p.className='notice';p.textContent=q?'No encontramos plantas con esa búsqueda.':'Todavía no hay plantas registradas en el catálogo.';cont.append(p);return}for(const p of lista){const card=document.createElement('article');card.className='product';const art=document.createElement('div');art.className='product-art';const icons={rosa:'🌹',cactus:'🌵',helecho:'🌿',lavanda:'💐',suculenta:'🪴',orquidea:'🌸',orquídea:'🌸',monstera:'🌱'};art.textContent=icons[String(p.nombre).toLowerCase()]||'🪴';const body=document.createElement('div');body.className='product-body';const cat=document.createElement('div');cat.className='product-category';cat.textContent=p.categoria||'Planta ornamental';const title=document.createElement('h3');title.textContent=p.nombre;const desc=document.createElement('p');desc.className='product-desc';desc.textContent=p.descripcion||'Una hermosa opción para darle vida a tu espacio.';const bottom=document.createElement('div');bottom.className='product-bottom';const price=document.createElement('span');price.className='price';price.textContent=fmt(p.precio);bottom.append(price);const stock=document.createElement('div');stock.className='stock';stock.textContent=Number(p.stock)>0?`✓ ${p.stock} disponible(s)`:'Agotado';const btn=document.createElement('button');btn.className='btn';btn.textContent=Number(p.stock)>0?'＋ Agregar al carrito':'Sin existencias';btn.disabled=Number(p.stock)<=0;btn.addEventListener('click',()=>{const existing=carrito.find(x=>x.id_producto===p.id_producto);if(existing){if(existing.cantidad>=Number(p.stock)){alert('No hay más unidades disponibles para agregar.');return}existing.cantidad++}else carrito.push({id_producto:p.id_producto,nombre:p.nombre,precio:Number(p.precio),cantidad:1,stock:Number(p.stock)});mostrarCarrito();$('mensaje-compra').textContent='';});body.append(cat,title,desc,bottom,stock,btn);card.append(art,body);cont.append(card)}}
+async function cargarProductos(){try{const r=await fetch('/api/productos');if(!r.ok)throw Error();todosProductos=await r.json();renderProductos()}catch{ $('productos').textContent='No se pudo cargar el catálogo. Comprueba que el servidor esté iniciado.'}}
+$('buscar').addEventListener('input',renderProductos);
+$('confirmar-compra').addEventListener('click',async()=>{if(!carrito.length){$('mensaje-compra').textContent='Agrega al menos una planta antes de confirmar.';return}const btn=$('confirmar-compra');btn.disabled=true;$('mensaje-compra').textContent='Registrando tu compra...';try{const r=await fetch('/api/pedidos',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:carrito.map(p=>({id_producto:p.id_producto,cantidad:p.cantidad}))})});const data=await r.json();if(r.status===401||r.status===403){$('mensaje-compra').textContent='Para confirmar la compra, inicia sesión con una cuenta de cliente.';const a=document.createElement('a');a.href='/login.html';a.textContent=' Iniciar sesión';a.style.color='#205b3a';$('mensaje-compra').append(a);return}if(!r.ok)throw Error(data.mensaje||'No se pudo registrar el pedido.');alert(`¡Compra registrada! Pedido #${data.id_pedido}\nTotal: ${fmt(data.total)}`);carrito.length=0;mostrarCarrito();$('mensaje-compra').textContent='Tu pedido fue guardado correctamente.';await cargarProductos()}catch(e){$('mensaje-compra').textContent=e.message||'Error al registrar la compra.'}finally{btn.disabled=false}});
+mostrarCarrito();cargarProductos();
 </script>
-
-</body>
-</html>
+</body></html>

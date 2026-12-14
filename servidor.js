@@ -429,6 +429,209 @@ app.get('/api/vendedor/reporte', async (req, res) => {
     }
 });
 
+
+
+// ==================== ADMINISTRACIÓN ====================
+function exigirRol(rol) {
+    return (req, res, next) => {
+        if (!req.session?.usuario) {
+            return res.status(401).json({ mensaje: 'Inicia sesión para continuar.' });
+        }
+        if (req.session.usuario.rol !== rol) {
+            return res.status(403).json({ mensaje: 'No tienes permiso para acceder a esta función.' });
+        }
+        next();
+    };
+}
+
+app.get('/admin', (req, res) => {
+    if (!req.session?.usuario || req.session.usuario.rol !== 'administrador') {
+        return res.redirect('/login.html');
+    }
+    res.sendFile(require('path').join(__dirname, 'public', 'admin.html'));
+});
+
+app.post('/api/logout', (req, res) => {
+    req.session.destroy(err => {
+        if (err) return res.status(500).json({ mensaje: 'No se pudo cerrar la sesión.' });
+        res.clearCookie('connect.sid');
+        res.json({ mensaje: 'Sesión cerrada correctamente.' });
+    });
+});
+
+app.get('/api/admin/resumen', exigirRol('administrador'), async (req, res) => {
+    try {
+        const [[productos]] = await db.query('SELECT COUNT(*) AS total FROM productos');
+        const [[categorias]] = await db.query('SELECT COUNT(*) AS total FROM categorias');
+        const [[clientes]] = await db.query("SELECT COUNT(*) AS total FROM usuarios WHERE rol = 'cliente'");
+        const [[pedidos]] = await db.query("SELECT COUNT(*) AS total FROM pedidos");
+        const [[ventas]] = await db.query(`
+            SELECT COALESCE(SUM(d.cantidad * d.precio_unitario), 0) AS total
+            FROM pedidos p
+            JOIN detalle_pedido d ON d.id_pedido = p.id_pedido
+            WHERE p.estado = 'entregado'
+        `);
+        const [[bajoStock]] = await db.query('SELECT COUNT(*) AS total FROM productos WHERE stock <= 5');
+        res.json({
+            productos: productos.total,
+            categorias: categorias.total,
+            clientes: clientes.total,
+            pedidos: pedidos.total,
+            ventas: Number(ventas.total || 0),
+            bajoStock: bajoStock.total
+        });
+    } catch (error) {
+        console.error('Resumen administrador:', error.message);
+        res.status(500).json({ mensaje: 'No se pudo cargar el resumen. Comprueba que las tablas tengan la estructura del proyecto.' });
+    }
+});
+
+app.get('/api/admin/productos', exigirRol('administrador'), async (req, res) => {
+    try {
+        const [filas] = await db.query(`
+            SELECT p.id_producto, p.nombre, p.descripcion, p.precio, p.stock,
+                   p.id_categoria, c.nombre AS categoria
+            FROM productos p LEFT JOIN categorias c ON c.id_categoria = p.id_categoria
+            ORDER BY p.id_producto DESC
+        `);
+        res.json(filas);
+    } catch (error) {
+        console.error('Admin productos:', error.message);
+        res.status(500).json({ mensaje: 'No se pudieron consultar los productos.' });
+    }
+});
+
+app.get('/api/admin/categorias', exigirRol('administrador'), async (req, res) => {
+    try {
+        const [filas] = await db.query('SELECT id_categoria, nombre FROM categorias ORDER BY nombre');
+        res.json(filas);
+    } catch (error) {
+        console.error('Admin categorías:', error.message);
+        res.status(500).json({ mensaje: 'No se pudieron consultar las categorías.' });
+    }
+});
+
+app.post('/api/admin/productos', exigirRol('administrador'), async (req, res) => {
+    const { nombre, descripcion = '', precio, stock, id_categoria } = req.body || {};
+    const precioNum = Number(precio), stockNum = Number(stock), categoriaNum = Number(id_categoria);
+    if (typeof nombre !== 'string' || !nombre.trim() || !Number.isFinite(precioNum) || precioNum < 0 ||
+        !Number.isSafeInteger(stockNum) || stockNum < 0 ||
+        !Number.isSafeInteger(categoriaNum) || categoriaNum <= 0) {
+        return res.status(400).json({ mensaje: 'Completa el nombre, un precio válido, stock y categoría.' });
+    }
+    try {
+        const [resultado] = await db.execute(
+            'INSERT INTO productos (nombre, descripcion, precio, stock, id_categoria) VALUES (?, ?, ?, ?, ?)',
+            [nombre.trim(), String(descripcion).trim(), precioNum, stockNum, categoriaNum]
+        );
+        res.status(201).json({ mensaje: 'Producto registrado correctamente.', id_producto: resultado.insertId });
+    } catch (error) {
+        console.error('Crear producto:', error.message);
+        res.status(500).json({ mensaje: 'No se pudo registrar el producto. Comprueba la categoría seleccionada.' });
+    }
+});
+
+app.put('/api/admin/productos/:id', exigirRol('administrador'), async (req, res) => {
+    const id = Number(req.params.id);
+    const { nombre, descripcion = '', precio, stock, id_categoria } = req.body || {};
+    const precioNum = Number(precio), stockNum = Number(stock), categoriaNum = Number(id_categoria);
+    if (!Number.isSafeInteger(id) || id <= 0 || typeof nombre !== 'string' || !nombre.trim() ||
+        !Number.isFinite(precioNum) || precioNum < 0 || !Number.isSafeInteger(stockNum) || stockNum < 0 ||
+        !Number.isSafeInteger(categoriaNum) || categoriaNum <= 0) {
+        return res.status(400).json({ mensaje: 'Los datos del producto no son válidos.' });
+    }
+    try {
+        const [resultado] = await db.execute(
+            `UPDATE productos SET nombre=?, descripcion=?, precio=?, stock=?, id_categoria=? WHERE id_producto=?`,
+            [nombre.trim(), String(descripcion).trim(), precioNum, stockNum, categoriaNum, id]
+        );
+        if (!resultado.affectedRows) return res.status(404).json({ mensaje: 'No se encontró el producto.' });
+        res.json({ mensaje: 'Producto actualizado correctamente.' });
+    } catch (error) {
+        console.error('Editar producto:', error.message);
+        res.status(500).json({ mensaje: 'No se pudo actualizar el producto.' });
+    }
+});
+
+app.delete('/api/admin/productos/:id', exigirRol('administrador'), async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id <= 0) return res.status(400).json({ mensaje: 'Identificador no válido.' });
+    try {
+        await db.execute('DELETE FROM productos WHERE id_producto=?', [id]);
+        res.json({ mensaje: 'Producto eliminado correctamente.' });
+    } catch (error) {
+        if (error.code === 'ER_ROW_IS_REFERENCED_2') {
+            return res.status(409).json({ mensaje: 'No se puede eliminar: el producto aparece en pedidos. Puedes editarlo o dejar su stock en cero.' });
+        }
+        console.error('Eliminar producto:', error.message);
+        res.status(500).json({ mensaje: 'No se pudo eliminar el producto.' });
+    }
+});
+
+app.post('/api/admin/categorias', exigirRol('administrador'), async (req, res) => {
+    const nombre = typeof req.body?.nombre === 'string' ? req.body.nombre.trim() : '';
+    if (!nombre) return res.status(400).json({ mensaje: 'Escribe el nombre de la categoría.' });
+    try {
+        const [resultado] = await db.execute('INSERT INTO categorias (nombre) VALUES (?)', [nombre]);
+        res.status(201).json({ mensaje: 'Categoría creada correctamente.', id_categoria: resultado.insertId });
+    } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') return res.status(409).json({ mensaje: 'Ya existe una categoría con ese nombre.' });
+        console.error('Crear categoría:', error.message);
+        res.status(500).json({ mensaje: 'No se pudo crear la categoría.' });
+    }
+});
+
+app.get('/api/admin/pedidos', exigirRol('administrador'), async (req, res) => {
+    try {
+        const [filas] = await db.query(`
+            SELECT p.id_pedido, u.nombre AS cliente, u.correo, p.fecha_pedido, p.estado,
+                   COALESCE(SUM(d.cantidad * d.precio_unitario), 0) AS total
+            FROM pedidos p
+            JOIN usuarios u ON u.id_usuario = p.id_cliente
+            LEFT JOIN detalle_pedido d ON d.id_pedido = p.id_pedido
+            GROUP BY p.id_pedido, u.nombre, u.correo, p.fecha_pedido, p.estado
+            ORDER BY p.id_pedido DESC LIMIT 100
+        `);
+        res.json(filas);
+    } catch (error) {
+        console.error('Admin pedidos:', error.message);
+        res.status(500).json({ mensaje: 'No se pudieron consultar los pedidos.' });
+    }
+});
+
+app.get('/api/admin/usuarios', exigirRol('administrador'), async (req, res) => {
+    try {
+        const [filas] = await db.query(`
+            SELECT id_usuario, nombre, correo, rol, activo
+            FROM usuarios ORDER BY id_usuario DESC LIMIT 200
+        `);
+        res.json(filas);
+    } catch (error) {
+        console.error('Admin usuarios:', error.message);
+        res.status(500).json({ mensaje: 'No se pudieron consultar los usuarios.' });
+    }
+});
+
+app.patch('/api/admin/usuarios/:id/rol', exigirRol('administrador'), async (req, res) => {
+    const id = Number(req.params.id);
+    const rol = req.body?.rol;
+    if (!Number.isSafeInteger(id) || id <= 0 || !['cliente', 'vendedor', 'administrador'].includes(rol)) {
+        return res.status(400).json({ mensaje: 'Usuario o rol no válido.' });
+    }
+    if (id === req.session.usuario.id && rol !== 'administrador') {
+        return res.status(400).json({ mensaje: 'No puedes quitarte tu propio rol de administrador.' });
+    }
+    try {
+        const [resultado] = await db.execute('UPDATE usuarios SET rol=? WHERE id_usuario=?', [rol, id]);
+        if (!resultado.affectedRows) return res.status(404).json({ mensaje: 'No se encontró el usuario.' });
+        res.json({ mensaje: 'Rol actualizado correctamente.' });
+    } catch (error) {
+        console.error('Cambiar rol:', error.message);
+        res.status(500).json({ mensaje: 'No se pudo cambiar el rol.' });
+    }
+});
+
+
 async function iniciarServidor() {
     try {
         await db.query('SELECT 1');

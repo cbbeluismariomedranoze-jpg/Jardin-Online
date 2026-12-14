@@ -9,7 +9,7 @@
 <style>
 body {
     font-family: Arial, sans-serif;
-    background: #e8f5e9;
+    background: linear-gradient(135deg, #edf4e8, #d9e9d3);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -22,8 +22,8 @@ body {
     width: 360px;
     max-width: 90%;
     padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px #0002;
+    border-radius: 22px;
+    box-shadow: 0 18px 50px #173e2a18;
     text-align: center;
 }
 
@@ -134,6 +134,17 @@ document.getElementById('formLogin')
                 resultado.usuario.nombre +
                 ' | Rol: ' +
                 resultado.usuario.rol;
+
+            const destinos = {
+                administrador: '/admin',
+                vendedor: '/vendedor.html',
+                cliente: '/'
+            };
+
+            setTimeout(() => {
+                window.location.href =
+                    destinos[resultado.usuario.rol] || '/';
+            }, 700);
         } else {
             mensaje.style.color = 'red';
             mensaje.textContent = resultado.mensaje;
