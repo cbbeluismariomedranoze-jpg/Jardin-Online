@@ -67,6 +67,7 @@ No publicar el archivo `.env` ni contraseñas reales.
 - [Manual de usuario](docs/manuales/GUIA_USUARIO.md)
 - [Manual técnico y despliegue](docs/manuales/GUIA_TECNICA_DESPLIEGUE.md)
 - [Informe QA y aceptación](docs/INFORME_QA_ACEPTACION.md)
+- [Informe de aportes individuales](docs/INFORME_APORTES_INDIVIDUALES.md)
 - [Pruebas manuales](tests/README.md)
 - [Seguridad](SECURITY.md)
 
