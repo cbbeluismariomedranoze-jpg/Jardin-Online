@@ -103,3 +103,32 @@ Proyecto desarrollado individualmente por **Luis Mario Medrano Zeballos**. Las r
 ## Seguridad
 
 No subir `.env`, contraseñas, tokens, datos personales ni volcados de producción. La base incluida es solo de estructura. Consultar [SECURITY.md](SECURITY.md).
+
+
+## Release Candidate 1 — v1.0.0-rc.1
+
+**Objetivo:** primera versión candidata para evaluación externa de calidad (QA).
+
+### Funcionalidades descritas para la versión
+- Consulta del catálogo de plantas ornamentales.
+- Registro y gestión de compras/pedidos con sus detalles.
+- Validación de existencias y actualización del stock después de confirmar una compra.
+- Persistencia de datos en MySQL.
+- Inicio del servidor web con Node.js y Express.
+
+### Instalación para QA
+1. Instalar Node.js/npm, MySQL 8.0 y un navegador moderno.
+2. Clonar el repositorio y entrar a la carpeta `Jardinonline`.
+3. Crear la base de datos ejecutando `database/schema.sql` en MySQL Workbench.
+4. Copiar `.env.example` a `.env` y configurar credenciales locales y `SESSION_SECRET`. No subir `.env` a GitHub.
+5. Ejecutar `npm install` y luego `npm start` desde la carpeta que contiene `package.json`.
+6. Abrir `http://localhost:3000` (o el puerto que indique la consola).
+7. Probar el registro/inicio de sesión, catálogo, compra, aparición del pedido y reducción de stock.
+
+### Limitaciones conocidas / puntos de QA
+- La configuración de MySQL y del archivo `.env` es manual; no se proporciona instalador.
+- La versión del repositorio y la versión local demostrada deben compararse antes de la evaluación para confirmar que los cambios recientes están publicados.
+- Según la documentación Hito 4 actualmente registrada, el panel completo de Administración figura como pendiente; comprobar su alcance en esta RC y actualizar la documentación si la versión publicada ya lo incluye.
+- No se incluye una suite automatizada de pruebas; realizar y documentar las comprobaciones manuales.
+
+Esta RC es una candidata a pruebas, no una declaración de aprobación final. Registrar los hallazgos adicionales en GitHub Issues.
